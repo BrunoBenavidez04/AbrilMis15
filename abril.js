@@ -56,27 +56,47 @@ document.addEventListener("DOMContentLoaded", function () {
 
 const musica = document.getElementById("musicaFondo");
 
-if (musica) {
+    // MÚSICA DE FONDO
+
+    const musica = document.getElementById("musicaFondo");
+
+    if (musica) {
 
     musica.volume = 0.5;
 
-    // Intentar reproducir automáticamente
-    musica.play().catch(() => {
-        console.log("El navegador bloqueó la reproducción automática.");
-    });
+    // Reproducir al primer movimiento o interacción del visitante
+    function iniciarMusica() {
 
-    // Pausar cuando el visitante salga o cambie de pestaña
+        musica.play().then(() => {
+
+            console.log("Música reproduciéndose.");
+
+        }).catch((error) => {
+
+            console.log("No se pudo reproducir la música.", error);
+
+        });
+
+        document.removeEventListener("click", iniciarMusica);
+        document.removeEventListener("touchstart", iniciarMusica);
+        document.removeEventListener("scroll", iniciarMusica);
+
+    }
+
+    document.addEventListener("click", iniciarMusica);
+    document.addEventListener("touchstart", iniciarMusica);
+    document.addEventListener("scroll", iniciarMusica);
+
+    // Pausar cuando se cambia de pestaña
     document.addEventListener("visibilitychange", function () {
 
         if (document.hidden) {
             musica.pause();
+        } else {
+            iniciarMusica();
         }
 
     });
 
-    // Detener la música al abandonar la página
-    window.addEventListener("pagehide", function () {
-        musica.pause();
-    });
-
 }
+
