@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
             // Permitir desplazamiento
             document.body.style.overflowY = "auto";
 
-        }, 1500);
+        }, 4000);
 
     }
 
