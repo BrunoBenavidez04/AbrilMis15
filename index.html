@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eadfcd">
+
     <title>Abril | Mis 15</title>
 
     <link rel="stylesheet" href="abril.css">
@@ -16,7 +18,72 @@
 
 <body>
 
-    <main class="invitacion">
+    <!-- =================================
+         SOBRE DE INVITACIÓN
+    ================================== -->
+
+    <section class="pantalla-sobre" id="pantallaSobre">
+
+        <div class="contenido-sobre">
+
+            <div class="adorno-sobre">✧ ♡ ✧</div>
+
+            <button
+                class="sobre"
+                id="abrirSobre"
+                type="button"
+                aria-label="Abrir invitación de Abril"
+            >
+
+                <!-- TARJETA QUE SALE DEL SOBRE -->
+                <div class="carta">
+
+                    <p class="carta-frase">
+                        Has recibido una
+                    </p>
+
+                    <h2>INVITACIÓN</h2>
+
+                    <span class="carta-boton">
+                        Entrar aquí
+                    </span>
+
+                </div>
+
+                <!-- CUERPO DEL SOBRE -->
+                <div class="cuerpo-sobre"></div>
+
+                <!-- SOLAPA SUPERIOR -->
+                <div class="solapa"></div>
+
+                <!-- FRENTE DEL SOBRE -->
+                <div class="bolsillo"></div>
+
+                <!-- SELLO -->
+                <div class="sello">
+                    A <span>♡</span>
+                </div>
+
+            </button>
+
+            <p class="texto-abrir">
+                TOCÁ EL SOBRE PARA ABRIR
+            </p>
+
+            <p class="firma-sobre">
+                Abril ♡
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         INVITACIÓN PRINCIPAL
+    ================================== -->
+
+    <main class="invitacion" id="invitacion">
 
         <!-- PORTADA -->
         <section class="portada">
@@ -44,32 +111,6 @@
             </div>
 
         </section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
         <!-- CUENTA REGRESIVA -->
@@ -129,8 +170,8 @@
                 </div>
 
                 <div class="direccion">
-                    <span class="icono-ubicacion">♡</span>
 
+                    <span class="icono-ubicacion">♡</span>
 
                     <p>
                         Pres. Illia 1723<br>
@@ -141,60 +182,59 @@
                     <a
                         href="https://www.google.com/maps/search/?api=1&query=Pres.+Illia+1723,+B2900+San+Nicol%C3%A1s+de+Los+Arroyos,+Buenos+Aires,+Argentina"
                         target="_blank"
+                        rel="noopener noreferrer"
                         class="ver-mapa">
                         CÓMO LLEGAR ↗
                     </a>
+
                 </div>
 
             </div>
 
         </section>
 
-<!-- VALOR DE TARJETA -->
-<section class="valor-tarjeta">
 
-    <p class="subtitulov">VALORES DE TARJETAS</p>
+        <!-- VALOR DE TARJETA -->
+        <section class="valor-tarjeta">
 
+            <p class="subtitulov">VALORES DE TARJETAS</p>
 
-    <div class="tarjeta-precios">
+            <div class="tarjeta-precios">
 
-        <div class="precio-item">
-            <span>ADULTOS</span>
-            <strong>$90.000</strong>
-        </div>
+                <div class="precio-item">
+                    <span>ADULTOS</span>
+                    <strong>$90.000</strong>
+                </div>
 
-        <div class="precio-item">
-            <span>0 A 3 AÑOS</span>
-            <strong>NO PAGA</strong>
-        </div>
+                <div class="precio-item">
+                    <span>0 A 3 AÑOS</span>
+                    <strong>NO PAGA</strong>
+                </div>
 
-        <div class="precio-item">
-            <span>4 A 11 AÑOS</span>
-            <strong>$45.000</strong>
-        </div>
+                <div class="precio-item">
+                    <span>4 A 11 AÑOS</span>
+                    <strong>$45.000</strong>
+                </div>
 
-        <div class="precio-item">
-            <span>12 A 17 AÑOS</span>
-            <strong>$52.500</strong>
-        </div>
+                <div class="precio-item">
+                    <span>12 A 17 AÑOS</span>
+                    <strong>$52.500</strong>
+                </div>
 
-    </div>
+            </div>
 
-    <div class="alias-contenedor">
+            <div class="alias-contenedor">
 
-        <span class="icono-alias">♡</span>
+                <span class="icono-alias">♡</span>
 
-        <p class="alias-titulo">ALIAS</p>
+                <p class="alias-titulo">ALIAS</p>
 
-        <h3>abril.benavidez.24</h3>
+                <h3>abril.benavidez.24</h3>
 
-        <p class="alias-subtitulo">
+            </div>
 
-        </p>
+        </section>
 
-    </div>
-
-</section>
 
         <!-- CONFIRMACIÓN -->
         <section class="confirmacion">
@@ -224,10 +264,17 @@
         </section>
 
     </main>
-    <!-- MÚSICA DE FONDO -->
-<audio id="musicaFondo" loop>
-    <source src="PERREO-TRAPSTAR.mp3" type="audio/mpeg">
-</audio>
+
+
+    <!-- =================================
+         MÚSICA
+    ================================== -->
+
+    <audio id="musicaFondo" loop preload="auto">
+        <source src="PERREO-TRAPSTAR.mp3" type="audio/mpeg">
+    </audio>
+
+
     <script src="abril.js"></script>
 
 </body>
