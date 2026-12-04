@@ -310,6 +310,13 @@ body {
 
     border-radius: 50%;
 
+
+
+    font-family: 'Great Vibes', cursive;
+    color: #f6c8df;
+
+
+
     background: radial-gradient(
         circle at 35% 30%,
         #e9b1c7,
@@ -352,9 +359,13 @@ body {
 .sobre.abierto .tarjeta-interior {
     bottom: 105px;
     transform: translateY(-35px);
-    transition-delay: 0.45s;
-}
 
+    transition:
+        bottom 3s ease,
+        transform 3s ease;
+
+    transition-delay: 0.5s;
+}
 
 /* BOTÓN ABRIR */
 
@@ -438,13 +449,23 @@ body {
     text-align: center;
 }
 
-.nombre {
-    width: 100%;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 9px;
-    margin: 0 0 30px;
-    color: #f9e8f1;
+.tope{
+    margin-top: 30px;
+}
+.casi{
+    margin-top: -35px;
+}
+.firma {
+
+    margin-top: 15px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #f6c8df;
+
+}
+
+.espacio{
+    margin-bottom: 80px;
 }
 
 .portada h1 {
