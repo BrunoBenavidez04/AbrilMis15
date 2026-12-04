@@ -1,0 +1,616 @@
+
+/* FUENTES Y CONFIGURACIÓN */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+
+    background-color: #493542;
+
+    background-image:
+        linear-gradient(
+            rgba(48, 31, 44, 0.35),
+            rgba(48, 31, 44, 0.45)
+        ),
+        url("FIESTA.jpg");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+/* CONTENEDOR GENERAL */
+
+.invitacion {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    text-align: center;
+}
+
+
+/* PORTADA */
+
+.portada {
+    width: 100%;
+    min-height: 90vh;
+    padding: 70px 20px 50px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+
+/* NOMBRE */
+
+.nombre {
+    width: 100%;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 9px;
+    margin: 0 0 30px;
+    color: #f9e8f1;
+    text-align: center;
+}
+
+
+/* LÍNEA DECORATIVA */
+
+.linea-decorativa {
+    width: 260px;
+    max-width: 90%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    margin: 20px auto;
+}
+
+.linea-decorativa span {
+    height: 1px;
+    flex: 1;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #f8d6e8
+    );
+}
+
+.linea-decorativa span:last-child {
+    background: linear-gradient(
+        to left,
+        transparent,
+        #f8d6e8
+    );
+}
+
+.linea-decorativa i {
+    color: #f5c9df;
+    font-size: 23px;
+    font-style: normal;
+    flex-shrink: 0;
+}
+
+
+/* TÍTULO PRINCIPAL */
+
+.portada h1 {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(65px, 10vw, 115px);
+    font-weight: 400;
+    line-height: 1.05;
+
+    color: #fff;
+    text-align: center;
+
+    text-shadow: 0 0 20px rgba(255, 205, 230, 0.5);
+}
+
+.portada h1 span {
+    display: inline-block;
+    font-size: 1.35em;
+    color: #f5c5dc;
+
+    text-shadow:
+        0 0 10px #fff,
+        0 0 30px #e9a9c9;
+}
+
+
+/* FECHA */
+
+.fecha {
+    width: 100%;
+    margin: 20px 0 0;
+
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    letter-spacing: 9px;
+
+    color: #fff;
+    text-align: center;
+}
+
+
+/* FRASE */
+
+.frase {
+    width: 100%;
+    margin: 35px 0 0;
+
+    font-size: 12px;
+    line-height: 2;
+    letter-spacing: 2px;
+
+    color: #f7e9f0;
+    text-align: center;
+}
+
+
+/* ADORNOS */
+
+.adorno {
+    width: 100%;
+    color: #f8cde1;
+    font-size: 25px;
+    letter-spacing: 15px;
+    text-align: center;
+}
+
+.adorno.superior {
+    margin: 0 0 20px;
+}
+
+.adorno.inferior {
+    margin: 25px 0 0;
+}
+
+
+/* SECCIONES */
+
+.cuenta-regresiva,
+.ubicacion,
+.confirmacion {
+    padding: 30px 20px;
+    position: relative;
+}
+
+.subtitulo {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    color: #f6c9df;
+    margin-bottom: 15px;
+}
+
+.cuenta-regresiva h2,
+.ubicacion h2,
+.confirmacion h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 48px);
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+
+/* CONTADOR HORIZONTAL */
+
+.contador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.contador-box {
+    width: 155px;
+    min-width: 0;
+    padding: 25px 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 220, 240, 0.65);
+    border-radius: 15px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 15px rgba(255, 190, 220, 0.12),
+        inset 0 0 15px rgba(255, 255, 255, 0.04);
+
+    transition: 0.3s ease;
+}
+
+.contador-box:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 0 25px rgba(255, 190, 220, 0.3);
+}
+
+.contador-box span {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 500;
+    color: white;
+}
+
+.contador-box p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+    color: #f9ddec;
+}
+
+.mensaje-contador {
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    color: #f8d5e6;
+    margin-top: 40px;
+}
+
+
+/* UBICACIÓN */
+
+.ubicacion-card {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 30px;
+
+    padding: 15px;
+
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 220, 240, 0.55);
+    border-radius: 22px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.mapa {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.mapa iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.direccion {
+    padding: 20px;
+}
+
+.icono-ubicacion {
+    display: block;
+    font-size: 35px;
+    color: #f5c6df;
+    margin-bottom: 20px;
+}
+
+.direccion p {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    line-height: 2;
+    color: #fff;
+}
+
+.ver-mapa {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 25px;
+
+    color: white;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    border: 1px solid #f6c9df;
+    border-radius: 30px;
+
+    transition: 0.3s ease;
+}
+
+.ver-mapa:hover {
+    background: #e9afcb;
+    color: #382432;
+}
+
+
+/* CONFIRMACIÓN */
+
+.confirmacion {
+    padding-bottom: 65px;
+}
+
+.adorno-confirmacion {
+    font-size: 45px;
+    color: #f5c6df;
+    margin-bottom: 25px;
+}
+
+.texto-confirmacion {
+    max-width: 450px;
+    margin: 0 auto;
+
+    font-size: 13px;
+    line-height: 2.2;
+    color: #f8eaf1;
+    letter-spacing: 1px;
+}
+
+
+/* BOTÓN WHATSAPP */
+
+.boton-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    margin-top: 40px;
+    padding: 20px 40px;
+
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+
+    border: 1px solid #f9d8e9;
+    border-radius: 50px;
+
+    background: rgba(239, 177, 207, 0.20);
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 0 20px rgba(255, 190, 220, 0.25);
+
+    transition: 0.3s ease;
+}
+
+.boton-whatsapp span {
+    font-size: 25px;
+}
+
+.boton-whatsapp:hover {
+    transform: scale(1.05);
+    background: rgba(239, 177, 207, 0.45);
+    box-shadow: 0 0 35px rgba(255, 190, 220, 0.5);
+}
+
+.nota {
+    margin-top: 35px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #f6dce9;
+}
+
+.firma {
+    margin-top: 15px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #f6c8df;
+}
+
+
+/* ANIMACIONES */
+
+.portada,
+.cuenta-regresiva,
+.ubicacion,
+.confirmacion {
+    animation: aparecer 1.2s ease both;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   ADAPTACIÓN PARA TABLETS Y CELULARES
+========================================== */
+
+@media (max-width: 768px) {
+
+    /* FONDO */
+
+    body {
+        background-attachment: scroll;
+        background-size: cover;
+        background-position: center top;
+        background-repeat: repeat-y;
+    }
+
+
+    /* PORTADA */
+
+    .portada {
+        min-height: 90vh;
+        padding: 60px 15px 40px;
+    }
+
+    .nombre {
+        font-size: 30px;
+        letter-spacing: 6px;
+        margin-bottom: 90px;
+    }
+
+    .portada h1 {
+        font-size: 80px;
+    }
+
+    .fecha {
+        font-size: 25px;
+        letter-spacing: 5px;
+        margin-top: 90px;
+    }
+
+    .frase {
+        font-size: 15px;
+        letter-spacing: 1.5px;
+    }
+
+    .adorno {
+        font-size: 22px;
+        letter-spacing: 10px;
+    }
+
+    .adorno.superior {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+
+    .adorno.inferior {
+        margin-top: 20px;
+    }
+
+    .linea-decorativa {
+        width: 220px;
+    }
+
+
+    /* SECCIONES */
+
+    .cuenta-regresiva,
+    .ubicacion,
+    .confirmacion {
+        padding: 60px 15px;
+    }
+
+    .subtitulo {
+        font-weight: 800;
+        font-size: 13px;
+    }
+
+    .cuenta-regresiva h2,
+    .ubicacion h2,
+    .confirmacion h2 {
+        margin-bottom: 25px;
+    }
+
+
+    /* CONTADOR */
+
+    .contador {
+        gap: 7px;
+    }
+
+    .contador-box {
+        flex: 1;
+        padding: 18px 3px;
+        border-radius: 10px;
+    }
+
+    .contador-box span {
+        font-size: clamp(24px, 7vw, 38px);
+    }
+
+    .contador-box p {
+        font-size: clamp(7px, 1.8vw, 9px);
+        letter-spacing: 1px;
+        margin-top: 8px;
+    }
+
+    .mensaje-contador {
+        font-size: 29px;
+    }
+
+
+    /* UBICACIÓN */
+
+    .ubicacion-card {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .mapa {
+        height: 250px;
+    }
+
+    .direccion {
+        padding: 20px 10px;
+    }
+
+    .direccion p {
+        font-size: 15px;
+    }
+
+    .nota {
+    margin-top: 35px;
+    font-size: 17px;
+    }
+
+
+    /* WHATSAPP */
+
+    .boton-whatsapp {
+        width: 100%;
+        max-width: 350px;
+        padding: 18px 12px;
+        font-size: 15px;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .confirmacion {
+        padding-bottom: 65px;
+    }
+
+    .texto-confirmacion {
+    font-size: 14px;
+    }
+}
