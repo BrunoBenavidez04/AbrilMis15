@@ -52,28 +52,31 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-
 // MÚSICA DE FONDO
 
 const musica = document.getElementById("musicaFondo");
-const botonMusica = document.getElementById("botonMusica");
 
-if (musica && botonMusica) {
+if (musica) {
 
-    botonMusica.addEventListener("click", function () {
+    musica.volume = 0.5;
 
-        if (musica.paused) {
+    // Intentar reproducir automáticamente
+    musica.play().catch(() => {
+        console.log("El navegador bloqueó la reproducción automática.");
+    });
 
-            musica.play();
-            botonMusica.innerHTML = "♫ PAUSAR MÚSICA";
+    // Pausar cuando el visitante salga o cambie de pestaña
+    document.addEventListener("visibilitychange", function () {
 
-        } else {
-
+        if (document.hidden) {
             musica.pause();
-            botonMusica.innerHTML = "♫ ACTIVAR MÚSICA";
-
         }
 
+    });
+
+    // Detener la música al abandonar la página
+    window.addEventListener("pagehide", function () {
+        musica.pause();
     });
 
 }
