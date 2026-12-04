@@ -447,6 +447,48 @@ body {
     animation: aparecer 1.2s ease both;
 }
 
+/* BOTÓN DE MÚSICA */
+
+.boton-musica {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+
+    padding: 13px 22px;
+
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    background: rgba(239, 177, 207, 0.30);
+    border: 1px solid #f9d8e9;
+    border-radius: 30px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 0 20px rgba(255, 190, 220, 0.25);
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.boton-musica:hover {
+    transform: scale(1.05);
+    background: rgba(239, 177, 207, 0.55);
+}
+
+@media (max-width: 768px) {
+    .boton-musica {
+        bottom: 15px;
+        right: 15px;
+        font-size: 9px;
+        padding: 12px 17px;
+    }
+}
 @keyframes aparecer {
     from {
         opacity: 0;
