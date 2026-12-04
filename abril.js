@@ -50,3 +50,30 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
+
+
+
+// MÚSICA DE FONDO
+
+const musica = document.getElementById("musicaFondo");
+const botonMusica = document.getElementById("botonMusica");
+
+if (musica && botonMusica) {
+
+    botonMusica.addEventListener("click", function () {
+
+        if (musica.paused) {
+
+            musica.play();
+            botonMusica.innerHTML = "♫ PAUSAR MÚSICA";
+
+        } else {
+
+            musica.pause();
+            botonMusica.innerHTML = "♫ ACTIVAR MÚSICA";
+
+        }
+
+    });
+
+}
