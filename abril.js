@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // FECHA DEL EVENTO: 1 DE MAYO DE 2027 A LAS 21:00 HS
+    // CUENTA REGRESIVA
     const eventDate = new Date(2027, 4, 1, 21, 0, 0).getTime();
 
     function updateCountdown() {
@@ -9,26 +9,32 @@ document.addEventListener("DOMContentLoaded", function () {
         const now = new Date().getTime();
         const distance = eventDate - now;
 
+        const dias = document.getElementById("dias");
+        const horas = document.getElementById("horas");
+        const minutos = document.getElementById("minutos");
+        const segundos = document.getElementById("segundos");
+
+        if (!dias || !horas || !minutos || !segundos) return;
+
         if (distance <= 0) {
-            document.getElementById("dias").textContent = "00";
-            document.getElementById("horas").textContent = "00";
-            document.getElementById("minutos").textContent = "00";
-            document.getElementById("segundos").textContent = "00";
+            dias.textContent = "00";
+            horas.textContent = "00";
+            minutos.textContent = "00";
+            segundos.textContent = "00";
             return;
         }
 
-        const dias = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const horas = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const minutos = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const segundos = Math.floor((distance % (1000 * 60)) / 1000);
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
 
-        document.getElementById("dias").textContent = String(dias).padStart(2, "0");
-        document.getElementById("horas").textContent = String(horas).padStart(2, "0");
-        document.getElementById("minutos").textContent = String(minutos).padStart(2, "0");
-        document.getElementById("segundos").textContent = String(segundos).padStart(2, "0");
+        dias.textContent = String(d).padStart(2, "0");
+        horas.textContent = String(h).padStart(2, "0");
+        minutos.textContent = String(m).padStart(2, "0");
+        segundos.textContent = String(s).padStart(2, "0");
     }
 
-    // INICIAR CONTADOR
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
@@ -37,7 +43,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const whatsappBtn = document.getElementById("botonWhatsApp");
 
     if (whatsappBtn) {
-        whatsappBtn.addEventListener("click", function () {
+
+        whatsappBtn.addEventListener("click", function (e) {
+
+            e.preventDefault();
 
             const phoneNumber = "5493364189307";
 
@@ -45,47 +54,41 @@ document.addEventListener("DOMContentLoaded", function () {
                 "¡Hola! Quiero confirmar mi asistencia a los 15 de Abril el 01/05/2027 y consultar los datos para abonar la tarjeta. ✨"
             );
 
-            window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+            window.open(
+                `https://wa.me/${phoneNumber}?text=${message}`,
+                "_blank"
+            );
+        });
+    }
+
+
+    // MÚSICA DE FONDO
+    const musica = document.getElementById("musicaFondo");
+
+    if (musica) {
+
+        musica.volume = 0.5;
+
+        function iniciarMusica() {
+
+            musica.play().then(() => {
+                console.log("Música reproduciéndose");
+            }).catch(error => {
+                console.log("Error al reproducir música:", error);
+            });
+        }
+
+        // Iniciar después del primer toque o clic
+        document.addEventListener("click", iniciarMusica, { once: true });
+        document.addEventListener("touchstart", iniciarMusica, { once: true });
+
+        // Pausar cuando se abandona la pestaña
+        document.addEventListener("visibilitychange", function () {
+
+            if (document.hidden) {
+                musica.pause();
+            }
         });
     }
 
 });
-
-
-// MÚSICA DE FONDO
-
-const musica = document.getElementById("musicaFondo");
-// MÚSICA DE FONDO
-
-const musica = document.getElementById("musicaFondo");
-
-if (musica) {
-
-    musica.volume = 0.5;
-
-    function iniciarMusica() {
-
-        musica.play().then(() => {
-            console.log("Música reproduciéndose");
-        }).catch(error => {
-            console.log("No se pudo iniciar la música", error);
-        });
-
-        document.removeEventListener("touchstart", iniciarMusica);
-        document.removeEventListener("click", iniciarMusica);
-    }
-
-    // CELULARES: cuando toca la pantalla o empieza a deslizar
-    document.addEventListener("touchstart", iniciarMusica, { once: true });
-
-    // COMPUTADORAS: cuando hace clic
-    document.addEventListener("click", iniciarMusica, { once: true });
-
-    // Pausar al salir de la pestaña
-    document.addEventListener("visibilitychange", function () {
-        if (document.hidden) {
-            musica.pause();
-        }
-    });
-
-}
