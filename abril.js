@@ -5,64 +5,59 @@ document.addEventListener("DOMContentLoaded", function () {
     // APERTURA DEL SOBRE Y MÚSICA
     // =====================================
 
-    const botonSobre = document.getElementById("abrirSobre");
-    const pantallaSobre = document.getElementById("pantallaSobre");
-    const invitacion = document.getElementById("invitacion");
+    const sobre = document.getElementById("sobre");
+    const botonAbrir = document.getElementById("botonAbrir");
+    const pantallaInicial = document.getElementById("pantallaInicial");
+    const contenido = document.getElementById("contenidoInvitacion");
     const musica = document.getElementById("musicaFondo");
 
-    let sobreAbierto = false;
+    let invitacionAbierta = false;
 
-    if (musica) {
-        musica.volume = 0.5;
-    }
+    async function abrirInvitacion() {
 
-    if (botonSobre) {
+        if (invitacionAbierta) return;
 
-        botonSobre.addEventListener("click", function () {
+        invitacionAbierta = true;
 
-            // Evitar que se abra varias veces
-            if (sobreAbierto) return;
+        // Evitar nuevos clics
+        botonAbrir.disabled = true;
 
-            sobreAbierto = true;
+        // Iniciar música con la interacción del usuario
+        if (musica) {
+            musica.volume = 0.5;
 
-            // Iniciar música con el mismo toque
-            if (musica) {
-                musica.play().catch(function (error) {
-                    console.log("No se pudo reproducir la música:", error);
-                });
+            try {
+                await musica.play();
+                console.log("Música reproduciéndose");
+            } catch (error) {
+                console.log("No se pudo iniciar la música:", error);
             }
+        }
 
-            // Comenzar animación del sobre
-            botonSobre.classList.add("abierto");
-            pantallaSobre.classList.add("abriendo");
+        // Abrir el sobre
+        sobre.classList.add("abierto");
 
-            // Mostrar la invitación
-            setTimeout(function () {
+        // Esperar la animación
+        setTimeout(function () {
 
-                invitacion.classList.add("visible");
+            // Ocultar pantalla inicial
+            pantallaInicial.classList.add("cerrada");
 
-            }, 900);
+            // Mostrar invitación
+            contenido.classList.add("visible");
 
-            // Ocultar completamente la pantalla del sobre
-            setTimeout(function () {
+            // Permitir desplazamiento
+            document.body.style.overflowY = "auto";
 
-                pantallaSobre.classList.add("oculto");
-
-                // Permitir desplazarse por la invitación
-                document.body.style.overflowY = "auto";
-
-            }, 1500);
-
-            // Eliminar el sobre después de la transición
-            setTimeout(function () {
-
-                pantallaSobre.style.display = "none";
-
-            }, 2600);
-
-        });
+        }, 1500);
 
     }
+
+    // Abrir tocando el sobre
+    sobre.addEventListener("click", abrirInvitacion);
+
+    // Abrir tocando el botón
+    botonAbrir.addEventListener("click", abrirInvitacion);
 
 
     // =====================================
@@ -98,13 +93,11 @@ document.addEventListener("DOMContentLoaded", function () {
         );
 
         const h = Math.floor(
-            (distance % (1000 * 60 * 60 * 24)) /
-            (1000 * 60 * 60)
+            (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
         );
 
         const m = Math.floor(
-            (distance % (1000 * 60 * 60)) /
-            (1000 * 60)
+            (distance % (1000 * 60 * 60)) / (1000 * 60)
         );
 
         const s = Math.floor(
@@ -115,7 +108,6 @@ document.addEventListener("DOMContentLoaded", function () {
         horas.textContent = String(h).padStart(2, "0");
         minutos.textContent = String(m).padStart(2, "0");
         segundos.textContent = String(s).padStart(2, "0");
-
     }
 
     updateCountdown();
@@ -152,7 +144,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =====================================
-    // MÚSICA AL CAMBIAR DE PESTAÑA
+    // CONTROL DE MÚSICA AL CAMBIAR DE PESTAÑA
     // =====================================
 
     document.addEventListener("visibilitychange", function () {
@@ -164,3 +156,4 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+    
