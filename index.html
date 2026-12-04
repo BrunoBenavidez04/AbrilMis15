@@ -4,8 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#eadfcd">
-
     <title>Abril | Mis 15</title>
 
     <link rel="stylesheet" href="abril.css">
@@ -18,60 +16,56 @@
 
 <body>
 
-    <!-- =================================
-         SOBRE DE INVITACIÓN
-    ================================== -->
+    <!-- PORTADA CON SOBRE -->
+    <section class="pantalla-inicial" id="pantallaInicial">
 
-    <section class="pantalla-sobre" id="pantallaSobre">
+        <div class="decoracion-fondo decoracion-1">♡</div>
+        <div class="decoracion-fondo decoracion-2">✧</div>
+        <div class="decoracion-fondo decoracion-3">♡</div>
 
-        <div class="contenido-sobre">
+        <div class="presentacion-sobre">
 
-            <div class="adorno-sobre">✧ ♡ ✧</div>
+            <p class="texto-superior">UNA INVITACIÓN ESPECIAL</p>
 
-            <button
-                class="sobre"
-                id="abrirSobre"
-                type="button"
-                aria-label="Abrir invitación de Abril"
-            >
+            <div class="sobre" id="sobre">
 
-                <!-- TARJETA QUE SALE DEL SOBRE -->
-                <div class="carta">
+                <!-- TARJETA INTERIOR -->
+                <div class="tarjeta-interior">
 
-                    <p class="carta-frase">
-                        Has recibido una
-                    </p>
+                    <span class="tarjeta-detalle">CON MUCHO CARIÑO</span>
 
-                    <h2>INVITACIÓN</h2>
+                    <h2>ABRIL</h2>
 
-                    <span class="carta-boton">
-                        Entrar aquí
-                    </span>
+                    <div class="tarjeta-linea"></div>
+
+                    <p>Te invito a celebrar</p>
+
+                    <h3>Mis 15</h3>
+
+                    <span class="tarjeta-fecha">01 · 05 · 2027</span>
 
                 </div>
 
                 <!-- CUERPO DEL SOBRE -->
                 <div class="cuerpo-sobre"></div>
 
-                <!-- SOLAPA SUPERIOR -->
-                <div class="solapa"></div>
-
-                <!-- FRENTE DEL SOBRE -->
-                <div class="bolsillo"></div>
+                <!-- SOLAPA -->
+                <div class="solapa-sobre"></div>
 
                 <!-- SELLO -->
-                <div class="sello">
-                    A <span>♡</span>
+                <div class="sello-sobre">
+                    <span>♡</span>
                 </div>
 
+            </div>
+
+            <button class="boton-abrir" id="botonAbrir">
+                ABRIR INVITACIÓN
+                <span>♡</span>
             </button>
 
-            <p class="texto-abrir">
-                TOCÁ EL SOBRE PARA ABRIR
-            </p>
-
-            <p class="firma-sobre">
-                Abril ♡
+            <p class="indicacion-sobre">
+                TOCÁ EL SOBRE PARA DESCUBRIR LA INVITACIÓN
             </p>
 
         </div>
@@ -79,11 +73,8 @@
     </section>
 
 
-    <!-- =================================
-         INVITACIÓN PRINCIPAL
-    ================================== -->
-
-    <main class="invitacion" id="invitacion">
+    <!-- CONTENIDO ORIGINAL DE LA INVITACIÓN -->
+    <main class="invitacion" id="contenidoInvitacion">
 
         <!-- PORTADA -->
         <section class="portada">
@@ -182,7 +173,6 @@
                     <a
                         href="https://www.google.com/maps/search/?api=1&query=Pres.+Illia+1723,+B2900+San+Nicol%C3%A1s+de+Los+Arroyos,+Buenos+Aires,+Argentina"
                         target="_blank"
-                        rel="noopener noreferrer"
                         class="ver-mapa">
                         CÓMO LLEGAR ↗
                     </a>
@@ -194,7 +184,7 @@
         </section>
 
 
-        <!-- VALOR DE TARJETA -->
+        <!-- VALOR DE TARJETAS -->
         <section class="valor-tarjeta">
 
             <p class="subtitulov">VALORES DE TARJETAS</p>
@@ -231,6 +221,8 @@
 
                 <h3>abril.benavidez.24</h3>
 
+                <p class="alias-subtitulo"></p>
+
             </div>
 
         </section>
@@ -266,10 +258,7 @@
     </main>
 
 
-    <!-- =================================
-         MÚSICA
-    ================================== -->
-
+    <!-- MÚSICA -->
     <audio id="musicaFondo" loop preload="auto">
         <source src="PERREO-TRAPSTAR.mp3" type="audio/mpeg">
     </audio>
@@ -278,4 +267,5 @@
     <script src="abril.js"></script>
 
 </body>
-</html>
+    </html>
+    
