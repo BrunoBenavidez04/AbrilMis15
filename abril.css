@@ -334,10 +334,12 @@ body {
 }
 
 .direccion p {
-    font-family: 'Playfair Display', serif;
     font-size: 18px;
     line-height: 2;
-    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #f8eaf1;
 }
 
 .ver-mapa {
@@ -479,6 +481,175 @@ body {
 .boton-musica:hover {
     transform: scale(1.05);
     background: rgba(239, 177, 207, 0.55);
+}
+
+/* ==========================================
+   VALOR DE TARJETA
+========================================== */
+
+.valor-tarjeta {
+    width: 100%;
+    padding: 30px 20px 50px;
+    position: relative;
+    text-align: center;
+}
+
+/* TÍTULO */
+.subtitulov{
+
+
+    font-family: 'Playfair Display', serif;
+    font-size: 31px;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+
+/* CONTENEDOR DE PRECIOS */
+
+.tarjeta-precios {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+
+    padding: 20px 30px;
+
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 220, 240, 0.55);
+    border-radius: 22px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 20px rgba(255, 190, 220, 0.10),
+        inset 0 0 15px rgba(255, 255, 255, 0.04);
+}
+
+/* CADA PRECIO */
+
+.precio-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px 5px;
+
+    border-bottom: 1px solid rgba(255, 220, 240, 0.25);
+}
+
+.precio-item:last-child {
+    border-bottom: none;
+}
+
+.precio-item span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: #f8eaf1;
+}
+
+.precio-item strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: 500;
+    color: #f8cde1;
+}
+
+/* ALIAS */
+
+.alias-contenedor {
+    width: 100%;
+    max-width: 600px;
+
+    margin: 30px auto 0;
+    padding: 30px 20px;
+
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 220, 240, 0.55);
+    border-radius: 22px;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 0 20px rgba(255, 190, 220, 0.10),
+        inset 0 0 15px rgba(255, 255, 255, 0.04);
+}
+
+.icono-alias {
+    display: block;
+    font-size: 32px;
+    color: #f5c6df;
+    margin-bottom: 15px;
+}
+
+.alias-titulo {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: #f6c9df;
+    margin-bottom: 12px;
+}
+
+.alias-contenedor h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 4vw, 29px);
+    font-weight: 500;
+    color: white;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+.alias-subtitulo {
+    margin-top: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: #f8d5e6;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .valor-tarjeta {
+        padding: 40px 15px;
+    }
+
+    .valor-tarjeta h2 {
+        margin-bottom: 25px;
+    }
+
+    .tarjeta-precios {
+        padding: 12px 18px;
+        border-radius: 18px;
+    }
+
+    .precio-item {
+        padding: 19px 3px;
+    }
+
+    .precio-item span {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .precio-item strong {
+        font-size: 19px;
+    }
+
+    .alias-contenedor {
+        padding: 25px 15px;
+        border-radius: 18px;
+    }
+
+    .alias-subtitulo {
+        font-size: 25px;
+    }
 }
 
 @media (max-width: 768px) {
