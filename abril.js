@@ -55,48 +55,37 @@ document.addEventListener("DOMContentLoaded", function () {
 // MÚSICA DE FONDO
 
 const musica = document.getElementById("musicaFondo");
+// MÚSICA DE FONDO
 
-    // MÚSICA DE FONDO
+const musica = document.getElementById("musicaFondo");
 
-    const musica = document.getElementById("musicaFondo");
-
-    if (musica) {
+if (musica) {
 
     musica.volume = 0.5;
 
-    // Reproducir al primer movimiento o interacción del visitante
     function iniciarMusica() {
 
         musica.play().then(() => {
-
-            console.log("Música reproduciéndose.");
-
-        }).catch((error) => {
-
-            console.log("No se pudo reproducir la música.", error);
-
+            console.log("Música reproduciéndose");
+        }).catch(error => {
+            console.log("No se pudo iniciar la música", error);
         });
 
-        document.removeEventListener("click", iniciarMusica);
         document.removeEventListener("touchstart", iniciarMusica);
-        document.removeEventListener("scroll", iniciarMusica);
-
+        document.removeEventListener("click", iniciarMusica);
     }
 
-    document.addEventListener("click", iniciarMusica);
-    document.addEventListener("touchstart", iniciarMusica);
-    document.addEventListener("scroll", iniciarMusica);
+    // CELULARES: cuando toca la pantalla o empieza a deslizar
+    document.addEventListener("touchstart", iniciarMusica, { once: true });
 
-    // Pausar cuando se cambia de pestaña
+    // COMPUTADORAS: cuando hace clic
+    document.addEventListener("click", iniciarMusica, { once: true });
+
+    // Pausar al salir de la pestaña
     document.addEventListener("visibilitychange", function () {
-
         if (document.hidden) {
             musica.pause();
-        } else {
-            iniciarMusica();
         }
-
     });
 
 }
-
