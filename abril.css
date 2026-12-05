@@ -521,6 +521,11 @@ body {
     color: #fff;
 }
 
+.horario{
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 30px;
+}
+
 .frase {
     width: 100%;
     margin: 35px 0 0;
